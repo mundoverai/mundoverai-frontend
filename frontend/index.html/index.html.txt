@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MundoVerAI</title>
+  <meta name="description" content="MundoVerAI turns long videos into viral TikTok, Reels, and Shorts using AI." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card">
+  <h1>🌎 MundoVerAI</h1>
+  <p class="subtitle">AI-powered video clipping for social media</p>
+
+  <div id="drop" onclick="fileInput.click()">
+    Drop video here or click to upload
+    <input type="file" id="fileInput" hidden />
+  </div>
+
+  <button onclick="generate()">Generate Clips</button>
+
+  <div id="clips"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

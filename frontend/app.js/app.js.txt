@@ -1,0 +1,30 @@
+async function generate() {
+  const file = document.getElementById("fileInput").files[0];
+  if (!file) return alert("Please upload a video");
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const res = await fetch("http://localhost:8000/generate", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+  const clipsDiv = document.getElementById("clips");
+  clipsDiv.innerHTML = "";
+
+  data.clips.forEach(url => {
+    const video = document.createElement("video");
+    video.src = "http://localhost:8000" + url;
+    video.controls = true;
+
+    const link = document.createElement("a");
+    link.href = video.src;
+    link.download = "";
+    link.textContent = "⬇ Download clip";
+
+    clipsDiv.appendChild(video);
+    clipsDiv.appendChild(link);
+  });
+}
